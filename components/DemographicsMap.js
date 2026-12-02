@@ -30,10 +30,10 @@ export default function DemographicsMap({ lat, lng, radiusMiles, onReady }) {
         attributionControl: true,
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 19,
+      // Esri Light Gray Canvas: free, no API key required
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+        maxZoom: 16,
       }).addTo(map);
 
       mapRef.current = map;
@@ -78,7 +78,7 @@ export default function DemographicsMap({ lat, lng, radiusMiles, onReady }) {
         className: '',
         html: `<div style="
           width:12px;height:12px;border-radius:50%;
-          background:#2563eb;border:2.5px solid white;
+          background:#6B1F2A;border:2.5px solid white;
           box-shadow:0 1px 6px rgba(0,0,0,0.35)">
         </div>`,
         iconAnchor: [6, 6],
@@ -87,8 +87,8 @@ export default function DemographicsMap({ lat, lng, radiusMiles, onReady }) {
 
     const circle = L.circle([lat, lng], {
       radius: radiusMeters,
-      color: '#2563eb',
-      fillColor: '#2563eb',
+      color: '#6B1F2A',
+      fillColor: '#6B1F2A',
       fillOpacity: 0.08,
       weight: 2,
       dashArray: '6 4',
